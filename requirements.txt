@@ -1,2 +1,2 @@
-gradio
-fastapi<0.165
+gradio<6
+fastapi==0.115.14
