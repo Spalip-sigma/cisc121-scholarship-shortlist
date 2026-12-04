@@ -1,30 +1,24 @@
-# Scholarship Shortlist - CISC 121 Final Project
-# Author: William Cao
+# Scholarship Shortlist
+# William Cao - CISC 121 project
 #
-# This app ranks scholarship applicants from highest to lowest final score
-# using merge sort. The merge sort is written by hand following the course
-# slides (W10L1 Merge Sort): split the list in half, sort each half, then
-# merge the two sorted halves. No built-in sorting (sorted() / list.sort())
-# is used anywhere in the sorting code.
+# Ranks scholarship applicants by a final score using merge sort.
+# I wrote the sort myself (no sorted() or .sort() for the actual sorting,
+# those only show up in the tests to check my answers).
 #
-# Final score rule (out of 100), defined for this problem:
-#   GPA part:         (GPA / 4.0) * 50          -> worth up to 50 points
-#   Essay part:       (essay score / 100) * 30  -> worth up to 30 points
-#   Volunteer part:   (hours / 200) * 20        -> worth up to 20 points,
-#                     hours above 200 count as 200 so one part cannot
-#                     take over the whole score.
+# Final score is out of 100:
+#   gpa part  - (gpa / 4.0) * 50
+#   essay part - (essay / 100) * 30
+#   volunteer part - (hours / 200) * 20, hours over 200 count as 200
+# I picked these weights because gpa should matter the most, then the
+# essay, then volunteering. The cap is there so someone can't win just
+# by having a huge amount of hours.
 
 import os
 
 import gradio as gr
 
 
-# ---------------------------------------------------------------------------
-# Final score
-# ---------------------------------------------------------------------------
-
 def final_score(gpa, hours, essay):
-    """Combines GPA, volunteer hours and essay score into one score / 100."""
     hours_for_score = hours
     if hours_for_score > 200:
         hours_for_score = 200
@@ -32,19 +26,15 @@ def final_score(gpa, hours, essay):
     return round(score, 1)
 
 
-# ---------------------------------------------------------------------------
-# Merge sort (from the W10L1 slides, changed to sort applicants by score,
-# highest first). The merge step uses >= so that when two scores are equal,
-# the applicant from the left half is taken first. The left half holds the
-# applicants who came earlier in the input, so equal scores keep their
-# original order - this is what makes merge sort a stable sort.
-# ---------------------------------------------------------------------------
-
+# merge sort, based on the merge sort slides (W10L1).
+# this version sorts by score, biggest first.
+# in merge I use >= instead of >. when two scores are tied, the person
+# from the left half goes first, and the left half is the people who
+# were typed in earlier. so ties keep their original order (stable).
 def merge(left, right, steps):
-    """Merges two already-sorted lists of applicants into one sorted list."""
     result = []
-    i = 0  # index in left
-    j = 0  # index in right
+    i = 0
+    j = 0
 
     while i < len(left) and j < len(right):
         steps.append(
@@ -53,14 +43,14 @@ def merge(left, right, steps):
         )
         if left[i]["score"] >= right[j]["score"]:
             result.append(left[i])
-            steps.append("  -> take " + left[i]["name"] + " (higher or equal score)")
+            steps.append("  -> take " + left[i]["name"])
             i = i + 1
         else:
             result.append(right[j])
-            steps.append("  -> take " + right[j]["name"] + " (higher score)")
+            steps.append("  -> take " + right[j]["name"])
             j = j + 1
 
-    # One list is finished, so move whatever is left in the other list over.
+    # whichever list still has people left, add them all
     while i < len(left):
         result.append(left[i])
         i = i + 1
@@ -72,14 +62,12 @@ def merge(left, right, steps):
 
 
 def merge_sort(applicants, steps):
-    """Sorts a list of applicants by final score, highest first."""
     n = len(applicants)
 
-    # Base case: a list of 0 or 1 applicants is already sorted.
+    # 0 or 1 person is already sorted
     if n < 2:
         return applicants
 
-    # Divide: split the list into two halves.
     mid = n // 2
     left = applicants[:mid]
     right = applicants[mid:]
@@ -88,25 +76,22 @@ def merge_sort(applicants, steps):
         + names_only(left) + " and " + names_only(right)
     )
 
-    # Conquer: sort each half with the same algorithm.
     left_sorted = merge_sort(left, steps)
     right_sorted = merge_sort(right, steps)
 
-    # Combine: merge the two sorted halves.
     merged = merge(left_sorted, right_sorted, steps)
     steps.append("Merged: " + names_only(merged))
     return merged
 
 
 def display_number(number):
-    """Shows 200.0 as '200' and 3.8 as '3.8', so output reads naturally."""
+    # so 200.0 shows as 200 but 3.8 stays 3.8
     if number == int(number):
         return str(int(number))
     return str(number)
 
 
 def names_only(applicants):
-    """Turns a list of applicants into text like '[Ava, Liam, Maya]'."""
     text = "["
     i = 0
     while i < len(applicants):
@@ -118,14 +103,10 @@ def names_only(applicants):
     return text
 
 
-# ---------------------------------------------------------------------------
-# Input handling. Each line of the input box is one applicant:
+# input format is one applicant per line:
 #   Name, GPA, volunteer hours, essay score
-# Bad lines are reported with their line number instead of crashing the app.
-# ---------------------------------------------------------------------------
-
+# if a line is wrong I save an error for it instead of crashing
 def parse_input(text):
-    """Turns the input text into (applicants, error_message)."""
     applicants = []
     errors = []
 
@@ -143,8 +124,8 @@ def parse_input(text):
         parts = line.split(",")
         if len(parts) != 4:
             errors.append(
-                "Line " + str(i + 1) + ": expected 4 values "
-                "(Name, GPA, volunteer hours, essay score)."
+                "Line " + str(i + 1) + ": needs 4 things "
+                "(name, gpa, volunteer hours, essay score)."
             )
             i = i + 1
             continue
@@ -156,25 +137,25 @@ def parse_input(text):
             essay = float(parts[3].strip())
         except ValueError:
             errors.append(
-                "Line " + str(i + 1) + ": GPA, volunteer hours and essay "
-                "score must be numbers."
+                "Line " + str(i + 1) + ": gpa, hours and essay score "
+                "have to be numbers."
             )
             i = i + 1
             continue
 
         if name == "":
-            errors.append("Line " + str(i + 1) + ": name cannot be empty.")
+            errors.append("Line " + str(i + 1) + ": name can't be empty.")
         elif gpa < 0 or gpa > 4.0:
             errors.append(
-                "Line " + str(i + 1) + ": GPA must be between 0 and 4.0."
+                "Line " + str(i + 1) + ": gpa has to be between 0 and 4.0."
             )
         elif hours < 0:
             errors.append(
-                "Line " + str(i + 1) + ": volunteer hours cannot be negative."
+                "Line " + str(i + 1) + ": volunteer hours can't be negative."
             )
         elif essay < 0 or essay > 100:
             errors.append(
-                "Line " + str(i + 1) + ": essay score must be between 0 and 100."
+                "Line " + str(i + 1) + ": essay score has to be between 0 and 100."
             )
         else:
             applicant = {
@@ -191,16 +172,11 @@ def parse_input(text):
     return applicants, errors
 
 
-# ---------------------------------------------------------------------------
-# Main function used by the interface
-# ---------------------------------------------------------------------------
-
 def rank_applicants(text, top_n):
-    """Validates the input, runs merge sort, and formats the three outputs."""
     applicants, errors = parse_input(text)
 
     if len(errors) > 0:
-        message = "Please fix these problems and try again:\n"
+        message = "Some lines have problems:\n"
         i = 0
         while i < len(errors):
             message = message + "- " + errors[i] + "\n"
@@ -231,7 +207,6 @@ def rank_applicants(text, top_n):
     steps = []
     ranked = merge_sort(applicants, steps)
 
-    # Full ranking, numbered from 1.
     full_text = ""
     i = 0
     while i < len(ranked):
@@ -244,7 +219,6 @@ def rank_applicants(text, top_n):
         )
         i = i + 1
 
-    # Top N shortlist.
     top_text = note
     i = 0
     while i < top_n:
@@ -255,16 +229,15 @@ def rank_applicants(text, top_n):
         i = i + 1
     top_text = top_text + (
         "\nTop applicant: " + ranked[0]["name"] + " with a final score of "
-        + str(ranked[0]["score"]) + ". Applicants with equal scores keep "
-        "the order they were typed in, because merge sort is stable."
+        + str(ranked[0]["score"]) + ". If two people tie, whoever was "
+        "typed in first stays first, because merge sort is stable."
     )
 
-    # Step-by-step visualization text.
     steps_text = (
-        "How merge sort ranked the applicants (highest score first).\n"
-        "'Split' breaks a list into two halves. 'Compare' looks at the "
-        "first applicant left in each half during a merge and takes the "
-        "one with the higher score (the left one when scores are equal).\n\n"
+        "How the ranking was done, step by step.\n"
+        "Split = the list gets cut into two halves. Compare = during a "
+        "merge, the first person left in each half gets compared and "
+        "the higher score goes next (left one wins ties).\n\n"
     )
     i = 0
     while i < len(steps):
@@ -273,12 +246,6 @@ def rank_applicants(text, top_n):
 
     return top_text, full_text, steps_text
 
-
-# ---------------------------------------------------------------------------
-# Gradio interface (Gradio is the UI library required by the project
-# guidelines; the layout pattern follows the Week 12 Gradio notebook:
-# input components, a button, and output components).
-# ---------------------------------------------------------------------------
 
 EXAMPLE_INPUT = (
     "Emma Roy, 4.0, 200, 95\n"
@@ -292,13 +259,12 @@ EXAMPLE_INPUT = (
 with gr.Blocks(title="Scholarship Shortlist - Merge Sort") as demo:
     gr.Markdown("# Scholarship Shortlist")
     gr.Markdown(
-        "Type one applicant per line in this format: "
-        "**Name, GPA, volunteer hours, essay score** "
-        "(GPA from 0 to 4.0, essay score from 0 to 100).\n\n"
-        "Final score (out of 100) = GPA part (up to 50) + essay part "
-        "(up to 30) + volunteer part (up to 20, hours capped at 200). "
-        "The app ranks applicants from highest to lowest final score "
-        "using merge sort, and shows every split and comparison it makes."
+        "One applicant per line: **Name, GPA, volunteer hours, essay score**. "
+        "GPA is out of 4.0 and the essay score is out of 100.\n\n"
+        "Final score (out of 100): GPA counts for up to 50 points, the essay "
+        "up to 30, and volunteering up to 20 (hours capped at 200). "
+        "Applicants get ranked highest to lowest score with merge sort, "
+        "and the steps box shows every split and comparison it made."
     )
 
     input_box = gr.Textbox(
