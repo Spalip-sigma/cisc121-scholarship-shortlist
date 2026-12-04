@@ -29,7 +29,9 @@ The final score rule (defined for this problem, since the problem statement asks
 
 ## Demo
 
-Screenshot of a live run: *(add screenshot of the deployed app here after deployment — see the Hugging Face / Render link section)*
+Screenshot of the live app on Render, after clicking "Rank Applicants" with the example data:
+
+![Screenshot of the live app](screenshot.png)
 
 Example run with the built-in example data (Top N = 3):
 
@@ -102,9 +104,9 @@ Data types and structures (stated as the guidelines require): the input is text,
 
 ## Hugging Face Link
 
-Live app (Render, per the December 2, 2026 course announcement that replaced Hugging Face for new accounts): *(paste the live Render link here after deployment)*
+Live app (Render, per the December 2, 2026 course announcement that replaced Hugging Face for new accounts): https://cisc121-scholarship-shortlist.onrender.com
 
-GitHub repository: *(paste the GitHub repo link here)*
+GitHub repository: https://github.com/Spalip-sigma/cisc121-scholarship-shortlist
 
 ## Testing
 
