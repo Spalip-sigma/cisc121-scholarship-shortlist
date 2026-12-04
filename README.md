@@ -2,41 +2,25 @@
 
 ## Chosen Problem
 
-Scholarship Shortlist. Each applicant has a GPA, volunteer hours, and an essay score. The app ranks everyone from highest to lowest score and gives a shortlist of the top N.
+Scholarship Shortlist. Each applicant has a GPA, volunteer hours, and an essay score. The app ranks everyone highest to lowest and gives the top N.
 
 ## Chosen Algorithm
 
-Merge sort, written by hand based on the W10L1 slides. Split the list in half, sort each half, then merge them by comparing the first person left in each half and taking the higher score.
+Merge sort, written by hand from the W10L1 slides. I picked it because it is always O(n log n) (W9L3) while quick sort can drop to O(n²) (W10L2), and it is stable, so tied applicants keep the order they were typed in.
 
-Why merge sort and not quick sort:
-
-- It is always O(n log n), best, average, and worst case (W9L3). Quick sort can drop to O(n²) in the worst case (W10L2).
-- It is stable, so if two people tie, whoever was typed in first stays first. In my merge function that is the `>=`, which takes the left person on a tie. Quick sort is not stable.
-- Downside is it uses O(n) extra space because it builds new lists. My lists are tiny so that doesn't matter here.
-
-My final score rule, out of 100:
-
-- GPA: (GPA / 4.0) × 50
-- Essay: (essay / 100) × 30
-- Volunteering: (hours / 200) × 20, hours over 200 count as 200
-
-GPA is weighted most because for a scholarship grades should count the most. The cap stops someone from winning just off a huge number of hours.
-
-The app checks every line first (4 values, all numbers, GPA 0–4.0, essay 0–100, hours not negative) and says which line is wrong instead of crashing.
+Final score, out of 100: (GPA / 4.0) × 50 + (essay / 100) × 30 + (hours / 200) × 20. Hours over 200 count as 200. GPA counts the most, then the essay, then volunteering.
 
 ## Demo
 
-The live app on Render, after clicking "Rank Applicants" with the example data (Top N = 3):
-
 ![Screenshot of the live app](screenshot.png)
+
+Example data, Top N = 3:
 
 ```
 1. Emma Roy - 98.5
 2. Ava Chen - 85.9
 3. Liam Patel - 79.0
 ```
-
-Liam Patel and Maya Brooks both scored 79.0 in the full ranking. Liam was typed in first, so he stays ahead. That is the stability part working.
 
 ## Steps to Run
 
@@ -48,69 +32,51 @@ Tests: `python -m pytest test_app.py`
 
 ## Problem Breakdown & Computational Thinking
 
-Flowchart:
-
 ```
-[Type in the applicants + Top N]
+[Type in applicants + Top N]
           |
-          v
-[Check every line: 4 values? numbers? in range?]
+[Check each line: 4 values, numbers, in range]
           |
-     <any mistakes?> -- yes --> [Show which lines are wrong, stop]
+   <mistakes?> -- yes --> [Show the bad lines, stop]
           | no
-          v
-[Work out each person's final score]
+[Score each applicant, then merge sort, highest first]
           |
-          v
-[Merge sort them, highest score first,
- and write down every split and comparison]
-          |
-          v
-[Show the Top N, the full ranking, and the steps]
+[Show Top N, full ranking, and the sort steps]
 ```
 
-The four pillars, definitions from W1L2:
+The four pillars (W1L2):
 
-- **Decomposition** — breaking a big task into smaller steps. My code is split into small functions: `parse_input` checks the lines, `final_score` scores one person, `merge_sort` and `merge` do the sorting.
-- **Pattern Recognition** — finding patterns between smaller problems. Sorting the whole list is the same job as sorting each half, just smaller, and merge repeats the same compare-and-take step over and over.
-- **Abstraction** — keeping the important details and ignoring the rest. The app shows names, scores, splits, and comparisons. It doesn't show the recursion stack or temporary lists.
-- **Algorithmic thinking** — a clear step by step plan. Mine follows input, processing, output from W1L2: type in applicants, check and score them, run merge sort, show the results.
+- **Decomposition** — the code is split into small functions: `parse_input`, `final_score`, `merge_sort`, `merge`.
+- **Pattern Recognition** — sorting the whole list is the same job as sorting each half, just smaller.
+- **Abstraction** — the app shows names, scores, and each split and comparison, not the internal recursion.
+- **Algorithmic thinking** — input, processing, output: type in applicants, check and score them, sort, show results.
 
-In the steps box, **Split** means a list got cut in two, **Compare** shows the two people being compared during a merge, and **Merged** shows the two halves put back together in order. This is divide and conquer from W10L1.
-
-Data types: input is text, one line per person. Each applicant is a dictionary with `name` (string) and `gpa`, `hours`, `essay`, `score` (numbers), kept in a list.
+Applicants are stored as dictionaries (`name`, `gpa`, `hours`, `essay`, `score`) in a list.
 
 ## Hugging Face Link
 
-The Dec 2 course announcement said new Hugging Face accounts can't make Gradio workspaces, so the app is on Render instead:
+Per the Dec 2 announcement, the app is deployed on Render instead of Hugging Face:
 
 Live app: https://cisc121-scholarship-shortlist.onrender.com
 GitHub: https://github.com/Spalip-sigma/cisc121-scholarship-shortlist
 
-It's on Render's free plan, so the first load after sitting idle can take a minute.
-
 ## Testing
 
-Testing followed W11L1 and W11L2: test the empty case and the one item case, test invalid input, and test values right at the boundaries. There are 20 tests in `test_app.py` and all of them pass. Some examples:
+Tests are in `test_app.py` (20 tests, all passing), following W11L1 and W11L2. Examples:
 
 | What I tried | Expected | Actual |
 |---|---|---|
-| Example data, Top N = 3 | Emma Roy (98.5), Ava Chen (85.9), Liam Patel (79.0) | Same |
-| Tie at 79.0, Liam typed in before Maya | Liam stays in front | Same |
-| Empty input | Message saying no applicants found, no crash | Same |
-| One applicant only | That person is ranked 1st | Same |
-| GPA of 4.5 | Error naming the line | Same |
-| GPA exactly 0 and 4.0, essay exactly 0 and 100 | Accepted | Same |
-| Hours of -5, essay of 101 | Error naming the line | Same |
-| 300 volunteer hours | Counts as 200 because of the cap | Same |
-| Top N bigger than the list | Note shown, shortlist shows everyone | Same |
-| My sort vs Python's built in sort (test only, to check my answer) | Same order | Same |
-| Original list after sorting | Unchanged, merge sort is out of place | Same |
+| Example data, Top N = 3 | Emma Roy, Ava Chen, Liam Patel, in that order | Same |
+| Two applicants tied at 79.0 | Whoever was typed in first stays first | Same |
+| Empty input | Message, no crash | Same |
+| GPA 4.5, hours -5, essay 101 | Error naming the line | Same |
+| GPA 0 and 4.0, essay 0 and 100 | Accepted | Same |
+| 300 volunteer hours | Counts as 200 | Same |
 
 ## Author & Acknowledgment
 
 William Cao, CISC 121 Section 002, Queen's University.
 
-Sources: the course slides (W1L2 for computational thinking, W9L3 for Big O, W10L1 for merge sort, W10L2 for quick sort, W11L1–W11L3 for testing and stability), the CISC 121 Project Guidelines and the Dec 2 onQ announcement for the requirements and Render instructions, and the Week 12 Gradio notebook for the app layout.
+Sources: course slides (W1L2, W9L3, W10L1, W10L2, W11L1–W11L3), the Project Guidelines, the Dec 2 onQ announcement, and the Week 12 Gradio notebook.
 
-AI use: I used AI help on this project, which the syllabus allows for the Project at Level 4, and I'm disclosing it here like it asks. I ran the app and all the tests myself and I can explain how the code works.
+AI use: I used AI help, allowed for the Project at Level 4 in the syllabus, and I'm disclosing it here. I ran the app and tests myself and can explain the code.
