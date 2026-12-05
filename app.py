@@ -1,17 +1,6 @@
-# Scholarship Shortlist
-# William Cao - CISC 121 project
-#
-# Ranks scholarship applicants by a final score using merge sort.
-# I wrote the sort myself (no sorted() or .sort() for the actual sorting,
-# those only show up in the tests to check my answers).
-#
-# Final score is out of 100:
-#   gpa part  - (gpa / 4.0) * 50
-#   essay part - (essay / 100) * 30
-#   volunteer part - (hours / 200) * 20, hours over 200 count as 200
-# I picked these weights because gpa should matter the most, then the
-# essay, then volunteering. The cap is there so someone can't win just
-# by having a huge amount of hours.
+# Scholarship Shortlist - William Cao, CISC 121
+# Final score out of 100: (gpa / 4.0) * 50 + (essay / 100) * 30
+# + (hours / 200) * 20, with hours capped at 200.
 
 import os
 
@@ -26,11 +15,7 @@ def final_score(gpa, hours, essay):
     return round(score, 1)
 
 
-# merge sort, based on the merge sort slides (W10L1).
-# this version sorts by score, biggest first.
-# in merge I use >= instead of >. when two scores are tied, the person
-# from the left half goes first, and the left half is the people who
-# were typed in earlier. so ties keep their original order (stable).
+# >= instead of > so tied scores keep their original order (stable)
 def merge(left, right, steps):
     result = []
     i = 0
@@ -50,7 +35,6 @@ def merge(left, right, steps):
             steps.append("  -> take " + right[j]["name"])
             j = j + 1
 
-    # whichever list still has people left, add them all
     while i < len(left):
         result.append(left[i])
         i = i + 1
@@ -64,7 +48,6 @@ def merge(left, right, steps):
 def merge_sort(applicants, steps):
     n = len(applicants)
 
-    # 0 or 1 person is already sorted
     if n < 2:
         return applicants
 
@@ -85,7 +68,6 @@ def merge_sort(applicants, steps):
 
 
 def display_number(number):
-    # so 200.0 shows as 200 but 3.8 stays 3.8
     if number == int(number):
         return str(int(number))
     return str(number)
@@ -103,9 +85,7 @@ def names_only(applicants):
     return text
 
 
-# input format is one applicant per line:
-#   Name, GPA, volunteer hours, essay score
-# if a line is wrong I save an error for it instead of crashing
+# one applicant per line: Name, GPA, volunteer hours, essay score
 def parse_input(text):
     applicants = []
     errors = []
