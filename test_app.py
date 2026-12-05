@@ -1,6 +1,3 @@
-# sorted() is used in one test only, to check the merge sort's answer.
-# The guidelines allow that in tests, never in the app itself.
-
 from app import final_score, merge_sort, parse_input, rank_applicants
 
 
