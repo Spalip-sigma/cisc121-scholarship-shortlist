@@ -1,7 +1,3 @@
-# Scholarship Shortlist - William Cao, CISC 121
-# Final score out of 100: (gpa / 4.0) * 50 + (essay / 100) * 30
-# + (hours / 200) * 20, with hours capped at 200.
-
 import os
 
 import gradio as gr
