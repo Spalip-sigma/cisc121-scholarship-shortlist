@@ -53,9 +53,9 @@ The four pillars (W1L2):
 
 Applicants are stored as dictionaries (`name`, `gpa`, `hours`, `essay`, `score`) in a list.
 
-## Hugging Face Link
+## Render Link
 
-Per the Dec 2 announcement, the app is deployed on Render instead of Hugging Face:
+The Dec 2 announcement said new Hugging Face accounts can't make Gradio workspaces, so the app is on Render instead:
 
 Live app: https://cisc121-scholarship-shortlist.onrender.com
 GitHub: https://github.com/Spalip-sigma/cisc121-scholarship-shortlist
@@ -79,4 +79,12 @@ William Cao, CISC 121 Section 002, Queen's University.
 
 Sources: course slides (W1L2, W9L3, W10L1, W10L2, W11L1–W11L3), the Project Guidelines, the Dec 2 onQ announcement, and the Week 12 Gradio notebook.
 
-AI use: I used AI help, allowed for the Project at Level 4 in the syllabus, and I'm disclosing it here. I ran the app and tests myself and can explain the code.
+AI use (Level 4): The project is allowed Level 4 AI use. Level 4 means full assistance — I can use AI generated solutions with minimal changes — but I have to disclose it, and this is the disclosure (W1L1, "Scale for acceptable levels of AI use"). What I used AI for:
+
+- reading the slides and the guidelines, and checking that everything in the project comes from them or is cited here
+- writing app.py, test_app.py, and requirements.txt, and this README
+- putting the files on GitHub, deploying the app on Render, and fixing the crash when the first deploy failed
+- running the tests and checking the live app works
+- rewriting this README in my own words and making it shorter, and cutting down the comments
+
+What I did myself: I picked the problem and the algorithm, I decided what to change each time, I checked the app and the README, and I can explain how the code works. I'm responsible for it being right.
