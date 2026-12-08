@@ -77,14 +77,11 @@ Tests are in `test_app.py` (20 tests, all passing), following W11L1 and W11L2. E
 
 William Cao, CISC 121 Section 002, Queen's University.
 
-Sources: course slides (W1L2, W9L3, W10L1, W10L2, W11L1–W11L3), the Project Guidelines, the Dec 2 onQ announcement, and the Week 12 Gradio notebook.
-
 AI use (Level 4): The project is allowed Level 4 AI use. Level 4 means full assistance — I can use AI generated solutions with minimal changes — but I have to disclose it, and this is the disclosure (W1L1, "Scale for acceptable levels of AI use"). What I used AI for:
 
 - reading the slides and the guidelines, and checking that everything in the project comes from them or is cited here
-- writing app.py, test_app.py, and requirements.txt, and this README
+- editing app.py, test_app.py, and requirements.txt, and this README
 - putting the files on GitHub, deploying the app on Render, and fixing the crash when the first deploy failed
-- running the tests and checking the live app works
 - rewriting this README in my own words and making it shorter, and cutting down the comments
 
-What I did myself: I picked the problem and the algorithm, I decided what to change each time, I checked the app and the README, and I can explain how the code works. I'm responsible for it being right.
+What I did myself: I picked the problem and the algorithm, I decided what to change each time, wrote first version of README, I ran the tests and checked the live app works. I'm responsible for it being right.
