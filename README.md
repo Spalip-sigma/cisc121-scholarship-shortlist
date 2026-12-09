@@ -81,7 +81,7 @@ AI use (Level 4): The project is allowed Level 4 AI use. Level 4 means full assi
 
 - reading the slides and the guidelines, and checking that everything in the project comes from them or is cited here
 - editing app.py, test_app.py, and requirements.txt, and this README
-- putting the files on GitHub, deploying the app on Render, and fixing the crash when the first deploy failed
-- rewriting this README in my own words and making it shorter, and cutting down the comments
+- fixing the crash when the first deploy failed
+- rewriting this README in my own words and making it shorter.
 
 What I did myself: I picked the problem and the algorithm, I decided what to change each time, wrote first version of README, I ran the tests and checked the live app works. I'm responsible for it being right.
