@@ -6,7 +6,7 @@ Scholarship Shortlist. Each applicant has a GPA, volunteer hours, and an essay s
 
 ## Chosen Algorithm
 
-Merge sort, written by hand from the W10L1 slides. I picked it because it is always O(n log n) (W9L3) while quick sort can drop to O(n²) (W10L2), and it is stable, so tied applicants keep the order they were typed in.
+Merge sort, written by hand. I picked it because it is always O(n log n) while quick sort can drop to O(n²) in the worst case, and it is stable, so tied applicants keep the order they were typed in.
 
 Final score, out of 100: (GPA / 4.0) × 50 + (essay / 100) × 30 + (hours / 200) × 20. Hours over 200 count as 200. GPA counts the most, then the essay, then volunteering.
 
@@ -41,7 +41,7 @@ flowchart TD
     E --> F[Show Top N, full ranking, and the sort steps]
 ```
 
-The four pillars (W1L2):
+The four pillars:
 
 - **Decomposition** — the code is split into small functions: `parse_input`, `final_score`, `merge_sort`, `merge`.
 - **Pattern Recognition** — sorting the whole list is the same job as sorting each half, just smaller.
@@ -59,7 +59,7 @@ GitHub: https://github.com/Spalip-sigma/cisc121-scholarship-shortlist
 
 ## Testing
 
-Tests are in `test_app.py` (20 tests, all passing), following W11L1 and W11L2. Examples:
+Tests are in `test_app.py` (20 tests, all passing). Examples:
 
 | What I tried | Expected | Actual |
 |---|---|---|
@@ -74,14 +74,10 @@ Tests are in `test_app.py` (20 tests, all passing), following W11L1 and W11L2. E
 
 William Cao, CISC 121 Section 002, Queen's University.
 
-Sources: course slides (W1L2, W9L3, W10L1, W10L2, W11L1–W11L3), the Project Guidelines, the Dec 2 onQ announcement, and the Week 12 Gradio notebook.
+Sources: the Project Guidelines, the Dec 2 onQ announcement, and the Week 12 Gradio notebook.
 
-AI use (Level 4): The project is allowed Level 4 AI use. Level 4 means full assistance — I can use AI generated solutions with minimal changes — but I have to disclose it, and this is the disclosure (W1L1, "Scale for acceptable levels of AI use"). What I used AI for:
+AI use (Level 4): The project is allowed Level 4 AI use. Level 4 means full assistance — I can use AI generated solutions with minimal changes — but I have to disclose it, and this is the disclosure.
 
-- reading the slides and the guidelines, and checking that everything in the project comes from them or is cited here
-- writing app.py, test_app.py, and requirements.txt, and this README
-- putting the files on GitHub, deploying the app on Render, and fixing the crash when the first deploy failed
-- running the tests and checking the live app works
-- rewriting this README in my own words and making it shorter, and cutting down the comments
+What I did: I picked the problem and the algorithm, I decided the score rule and the weights, I decided what to change each time, I checked the app and the README, and I can explain how the code works. I'm responsible for it being right.
 
-What I did myself: I picked the problem and the algorithm, I decided what to change each time, I checked the app and the README, and I can explain how the code works. I'm responsible for it being right.
+What I used AI for: drafting app.py, test_app.py, requirements.txt, and this README; putting the files on GitHub, deploying the app on Render, and fixing the crash when the first deploy failed; running the tests and checking the live app works; and rewriting this README in my own words and making it shorter, and cutting down the comments. For the flowchart, the steps are the ones I reviewed and approved, and AI put it into the README as a diagram.
